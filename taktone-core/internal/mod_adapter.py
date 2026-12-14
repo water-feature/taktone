@@ -53,8 +53,8 @@ def recognize(stock, modified):
         raise ValueError('Unrecognized mod startup instructions; no adaptation performed')
     source, dest, count, clear, zeros = [struct.unpack_from('>I', stub, i)[0] for i in (2, 8, 14, 26, 32)]
     end = clear + zeros * 4
-    if source != expected_target + len(TEMPLATE) or source + count * 4 != BASE + len(modified):
-        raise ValueError('Mod copy source/size does not exactly cover the appended payload')
+    if source != expected_target + len(TEMPLATE) or source + count * 4 > BASE + len(modified):
+        raise ValueError('Mod copy source/size exceeds the appended payload')
     if not count or not zeros or any(x % 4 for x in (source, dest, clear)):
         raise ValueError('Mod loader requires nonempty aligned copy and clear ranges')
     # Exclude native sample pool below this gap and audio ring above it.
