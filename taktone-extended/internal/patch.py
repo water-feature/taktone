@@ -40,9 +40,9 @@ def main():
     raw=syx.write(dn,pack_section(image),DEV,version=recipe['version'])
     outputs={};checks={}
     stem='taktone-extended-'+recipe['version']
-    for suffix,data,reference in [('recovery',raw,dn),
-            ('from-XDT',rewrap(syx.Syx(raw),dt),syx.Syx(rewrap(dn,dt)))]:
-        name=stem+('-recovery' if suffix=='recovery' else '')+'.syx'
+    for suffix,data,reference in [('install',raw,dn),
+            ('update',rewrap(syx.Syx(raw),dt),syx.Syx(rewrap(dn,dt)))]:
+        name=stem+'-'+suffix+'.syx'
         checks[name]=syx.verify(data,reference,image,DEV,version=recipe['version'])
         if sha(data)!=release['output_sha256'][name]:raise ValueError('Release output hash differs: '+name)
         outputs[name]=data

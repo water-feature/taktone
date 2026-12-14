@@ -48,10 +48,14 @@
     <ol>
       <li>Back up instrument data and read the <a href="https://github.com/water-feature/taktone/blob/main/recovery.md">installation and recovery guide</a>. Have a DIN MIDI interface and original Digitone firmware available for recovery.</li>
       <li>Select your firmware files above, create the converted firmware and save both verified downloads and the report.</li>
-      <li>Use <code>taktone-…-recovery.syx</code> for the Digitone startup recovery receiver over physical DIN MIDI. Use <code>taktone-….syx</code> when updating from a running Digitakt-based installation. Follow the guide for first-install USB support and the correct receiver.</li>
-      <li>On first switching from stock Digitone, format the +DRIVE to create Digitakt sample storage.</li>
     </ol>
-    <p></p>
+    <h3>First installation from stock Digitone</h3>
+    <p>Boot normally into stock Digitone OS 1.30 or later. Connect over USB, open Elektron Transfer and send the <code>-install.syx</code> file. Follow the prompts and let the instrument restart.</p>
+    <p><strong>First boot only — formatting erases the selected data.</strong> Before recording or transferring samples, open <strong>SETTINGS → SYSTEM → FORMAT +DRIVE</strong>. Select both <strong>PROJECTS+SOUNDS</strong> and <strong>SAMPLES</strong>, choose <strong>ERASE SELECTED DATA</strong> and confirm. Wait for formatting to finish.</p>
+    <h3>Updating a running Taktone</h3>
+    <p>Send <code>-update.syx</code> with Elektron Transfer over USB. You do not need to format the +Drive again.</p>
+    <h3>Startup menu and recovery</h3>
+    <p>Hold FUNC at power-on and press TRIG 4 for OS UPGRADE. Use a DIN MIDI interface and Transfer’s startup upgrade mode. Send <code>-install.syx</code> to install Taktone or the original stock Digitone OS to restore Digitone. The startup menu cannot receive firmware over USB.</p>
   </section>
   <hr>
   <section id="documentation" aria-labelledby="documentation-heading">

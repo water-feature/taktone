@@ -72,7 +72,7 @@ def merge(stock, modified, core, allocations=()):
 
 def output_names(input_path):
     stem = 'taktone-' + input_path.stem
-    return stem+'.syx', stem+'-recovery.syx'
+    return stem+'-update.syx', stem+'-install.syx'
 
 
 def choose_input(folder):
@@ -198,12 +198,12 @@ def main():
                 report['stock_153_release_hashes_verified'] = True
             recovery = syx.write(dn, packed, DEV, version=version)
             running = rewrap(syx.Syx(recovery), dt)
-            normal_name, recovery_name = output_names(args.modified)
-            outputs = {recovery_name: recovery, normal_name: running}
-            report['output_files'] = {'update':normal_name,'recovery':recovery_name}
+            update_name, install_name = output_names(args.modified)
+            outputs = {install_name: recovery, update_name: running}
+            report['output_files'] = {'update':update_name,'install':install_name}
             report['container_checks'] = {
-                recovery_name: syx.verify(recovery, dn, image, DEV, version=version),
-                normal_name: syx.verify(running, syx.Syx(rewrap(dn, dt)), image, DEV, version=version)}
+                install_name: syx.verify(recovery, dn, image, DEV, version=version),
+                update_name: syx.verify(running, syx.Syx(rewrap(dn, dt)), image, DEV, version=version)}
             if syx.Syx(recovery).container != syx.Syx(running).container:
                 raise ValueError('Output envelopes contain different firmware')
             # Both outputs are verified before writing either.

@@ -35,7 +35,7 @@ After a reviewed source change, build the selected stock candidate and export th
 ```sh
 python3 internal/export_patch.py --digitakt firmware/Digitakt_OS1.54.syx \
   --digitone firmware/Digitone_and_Digitone_Keys_OS1.43.syx \
-  --candidate converted/stock-1.54/taktone-Digitakt_OS1.54-recovery.syx \
+  --candidate converted/stock-1.54/taktone-Digitakt_OS1.54-install.syx \
   --out internal/patch-data-1.54.json
 ```
 

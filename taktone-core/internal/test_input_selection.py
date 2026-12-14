@@ -19,7 +19,14 @@ class FolderInputTests(unittest.TestCase):
         self.profiles.start()
         self.addCleanup(self.profiles.stop)
 
+    def test_output_names(self):
+        self.assertEqual(convert.output_names(self.stock),
+                         ('taktone-Digitakt_OS1.53-update.syx',
+                          'taktone-Digitakt_OS1.53-install.syx'))
+
     def test_stock_only(self):
+        for name in convert.output_names(self.stock):
+            (self.folder/name).write_bytes(b'generated')
         (self.folder/'taktone-Digitakt_OS1.53.syx').write_bytes(b'generated')
         self.assertEqual(convert.choose_input(self.folder),self.stock)
 

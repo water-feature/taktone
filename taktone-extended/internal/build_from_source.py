@@ -42,8 +42,9 @@ def main():
     build(dt,dn)
     args.out.mkdir(parents=True,exist_ok=True)
     outputs = {}
-    for path in sorted((ROOT/'candidates').glob(OUTPUT_GLOB)):
-        name = 'taktone-extended-'+path.name
+    for suffix, role in (('-recovery', 'install'), ('', 'update')):
+        path = ROOT/'candidates'/f'{VERSION}{suffix}.syx'
+        name = f'taktone-extended-{VERSION}-{role}.syx'
         target = args.out/name
         if path.resolve() != target.resolve():
             shutil.copyfile(path,target)
@@ -58,7 +59,6 @@ def main():
     print('Output: '+str(args.out.resolve()))
 
 VERSION = 'TT2D'
-OUTPUT_GLOB = 'TT2D*.syx'
 
 def build(dt,dn):
     from macro_patch import make_macro_patch

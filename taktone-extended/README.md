@@ -40,21 +40,21 @@ Outputs go to `firmware/`, or to `--out output`, with a SHA-256 build report. Th
 
 | Output | Receiver |
 | --- | --- |
-| `taktone-extended-<version>.syx` | Already running Digitakt-based firmware, including Elektron Transfer over USB |
-| `taktone-extended-<version>-recovery.syx` | First installation from running stock Digitone through Transfer over USB, or startup upgrade over DIN MIDI |
+| `taktone-extended-<version>-update.syx` | Already running taktone, including Elektron Transfer over USB |
+| `taktone-extended-<version>-install.syx` | First installation from running stock Digitone through Transfer over USB, or startup upgrade over DIN MIDI |
 
-The `-recovery` suffix identifies Digitone addressing; DIN MIDI is required only when using the startup menu.
+The `-install` suffix identifies Digitone addressing; DIN MIDI is required only when using the startup menu.
 
 
 ## Boot smoke test in DigiEmu
 
-Build the recovery SysEx as above. Set up a DigiEmu source checkout with its patched Unicorn environment. The checkout must include the ColdFire instruction-alignment fix from DigiEmu PR #42. To use the PR branch in a fresh checkout, run `git fetch origin refs/pull/42/head` and `git switch --detach FETCH_HEAD` from the DigiEmu directory. [DigiEmu source setup](https://github.com/elekloader/digiemu#from-source) · [DigiEmu PR #42](https://github.com/elekloader/digiemu/pull/42)
+Build the install SysEx as above. Set up a DigiEmu source checkout with its patched Unicorn environment. The checkout must include the ColdFire instruction-alignment fix from DigiEmu PR #42. To use the PR branch in a fresh checkout, run `git fetch origin refs/pull/42/head` and `git switch --detach FETCH_HEAD` from the DigiEmu directory. [DigiEmu source setup](https://github.com/elekloader/digiemu#from-source) · [DigiEmu PR #42](https://github.com/elekloader/digiemu/pull/42)
 
 From the `taktone-extended` directory, run this with the Python from DigiEmu’s environment:
 
 ```sh
 /path/to/digiemu/.venv/bin/python boot_digiemu.py \
-  --digiemu /path/to/digiemu firmware/taktone-extended-TT2D-recovery.syx
+  --digiemu /path/to/digiemu firmware/taktone-extended-TT2D-install.syx
 ```
 
 The script checks that the recovery bootstrap starts Taktone, the UI settles, and the embedded secondary CPU image starts after the emulated upload. DigiEmu models the serial transfer. The smoke test uses a temporary workspace and exits with an error if any of these checks fail.
@@ -79,8 +79,8 @@ The patcher verifies stock input hashes, container round trips, the reconstructe
 
 | Output | SHA-256 |
 | --- | --- |
-| `taktone-extended-<version>.syx` | `67a81cddb68751c4fc489b2523258a3db16a1a10e3dd2debeeed4ca88f47bf27` |
-| `taktone-extended-<version>-recovery.syx` | `e74cc3d2a1b75dd1de06790b329fd39ddb9d88edb0aa16ee69bd0d9762df7ce9` |
+| `taktone-extended-<version>-update.syx` | `67a81cddb68751c4fc489b2523258a3db16a1a10e3dd2debeeed4ca88f47bf27` |
+| `taktone-extended-<version>-install.syx` | `e74cc3d2a1b75dd1de06790b329fd39ddb9d88edb0aa16ee69bd0d9762df7ce9` |
 
 ## Physical controls
 

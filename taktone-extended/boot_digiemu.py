@@ -1,4 +1,4 @@
-"""Smoke-test a Taktone Extended recovery build in DigiEmu."""
+"""Smoke-test a Taktone Extended install build in DigiEmu."""
 
 import argparse
 import hashlib
@@ -108,7 +108,7 @@ def smoke_boot(firmware):
 
     with TemporaryDirectory(prefix='taktone-digiemu-') as workspace:
         paths, device = fwcheck.prepare(str(firmware), workspace)
-        print('Extracting recovery firmware...', flush=True)
+        print('Extracting install firmware...', flush=True)
         bootstrap.extract_sections(paths, progress=progress)
         install_transport(Path(paths.main_img).read_bytes())
         handoff = str(Path(paths.root) / 'bootrom-handoff.bin')
@@ -132,17 +132,17 @@ def smoke_boot(firmware):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--digiemu', required=True, type=Path, help='DigiEmu source checkout')
-    parser.add_argument('firmware', type=Path, help='Taktone Extended recovery SysEx')
+    parser.add_argument('firmware', type=Path, help='Taktone Extended install SysEx')
     args = parser.parse_args()
     release_path = Path(__file__).with_name('internal') / 'release.json'
     release = json.loads(release_path.read_text())
-    name = f"taktone-extended-{release['release']}-recovery.syx"
+    name = f"taktone-extended-{release['release']}-install.syx"
     try:
         digest = hashlib.sha256(args.firmware.read_bytes()).hexdigest()
     except OSError as exc:
         parser.error(str(exc))
     if digest != release['output_sha256'][name]:
-        parser.error(f'Expected the verified recovery output from patch.py ({name})')
+        parser.error(f'Expected the verified install output from patch.py ({name})')
 
     checkout = args.digiemu.resolve()
     if not (checkout / 'emu' / 'fwcheck.py').is_file():

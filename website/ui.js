@@ -74,14 +74,19 @@
           }
           if (current !== generation) return;
           for (const file of data.outputs) {
-            const recovery = file.name.endsWith('-recovery.syx');
-            link(file.data, file.name, 'Download ' + file.name + (recovery ? ' (startup recovery / DIN MIDI)' : ' (running Digitakt-based firmware)'), 'application/octet-stream');
+            const install = file.name.endsWith('-install.syx');
+            link(file.data, file.name, install ? 'First installation / Recovery' : 'Update existing Taktone', 'application/octet-stream');
+            const hint = document.createElement('p');
+            hint.textContent = install
+              ? 'Use this file from stock Digitone over USB or from the startup menu over DIN MIDI.'
+              : 'Use this file only when Taktone is already running.';
+            downloads.append(hint);
             const info = document.createElement('p');
-            info.textContent = file.bytes.toLocaleString() + ' bytes · SHA-256: ' + file.sha256;
+            info.textContent = file.name + ' · ' + file.bytes.toLocaleString() + ' bytes · SHA-256: ' + file.sha256;
             info.className = 'hash'; downloads.append(info);
           }
           link(JSON.stringify(data.report, null, 2) + '\n', 'conversion-report.json', 'Download verification report', 'application/json');
-          status.textContent = 'Both firmware files verified. Save the update, recovery file and report before installing.';
+          status.textContent = 'Both firmware files verified. Save both files and the report before installing.';
         } catch (error) { if (current === generation) { clear(); status.textContent = 'Cannot create firmware: ' + error.message; } }
         finally { if (current === generation) stop(); }
       };
