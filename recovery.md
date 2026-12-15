@@ -4,11 +4,15 @@ This guide covers the original Digitone running taktone core or extended. Back u
 
 ## Restore stock Digitone firmware
 
+**Back up your Taktone projects, sounds and samples before returning to stock Digitone.** If you later switch back to Taktone, you will need to format the +Drive, which erases those data. Restore your backups after formatting.
+
+A hardware test successfully restored stock Digitone OS 1.43 over USB from running Taktone using an experimental SysEx file with Digitakt addressing. Use the DIN MIDI procedure below with the original stock Digitone file for standard recovery.
+
 Use the [startup upgrade procedure below](#install-or-recover-taktone-through-the-startup-menu), selecting the **original stock Digitone OS `.syx`** instead of a taktone install file. No separate factory recovery file is needed.
 
 Send it through **DIN MIDI and the startup OS UPGRADE receiver**. The updater inside running taktone expects Digitakt addressing, so sending stock Digitone firmware to it over USB is not the restoration procedure.
 
-Formatting the +Drive is not a prerequisite for receiving or validating a firmware update. Restoring the OS does not convert taktone projects into Digitone projects or restore data erased by formatting.
+You can restore the OS before formatting. Taktone projects cannot be opened as Digitone projects.
 
 ## Why taktone generates two SysEx files
 
