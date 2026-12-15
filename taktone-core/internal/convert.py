@@ -13,6 +13,15 @@ BASE = 0x40000400
 # Reserve the entire gap containing core's copied panel/audio payload.
 RESERVED = [(0x47BE0000, 0x47C00000)]
 GUARD = 32
+UPDATE_MAX = 0x200000
+
+
+def check_update_size(container_len):
+    # The receiver sees an eight-byte preamble and the decoded container.
+    size = 8 + container_len
+    if size > UPDATE_MAX:
+        raise ValueError(f'Converted update is {size} decoded bytes, above the 2 MiB limit. Remove mods and rebuild.')
+
 
 
 def ranges(offsets):
@@ -204,6 +213,8 @@ def main():
             report['container_checks'] = {
                 install_name: syx.verify(recovery, dn, image, DEV, version=version),
                 update_name: syx.verify(running, syx.Syx(rewrap(dn, dt)), image, DEV, version=version)}
+            for check in report['container_checks'].values():
+                check_update_size(check['container_len'])
             if syx.Syx(recovery).container != syx.Syx(running).container:
                 raise ValueError('Output envelopes contain different firmware')
             # Both outputs are verified before writing either.

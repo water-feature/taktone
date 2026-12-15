@@ -1,8 +1,13 @@
 import unittest
-from convert import merge, BASE
+from convert import merge, BASE, check_update_size
 
 
 class ConversionTests(unittest.TestCase):
+    def test_final_decoded_size_includes_preamble(self):
+        check_update_size(0x200000 - 8)
+        with self.assertRaisesRegex(ValueError, '2 MiB'):
+            check_update_size(0x200000 - 7)
+
     def setUp(self):
         self.stock = bytes(256)
         self.core = bytearray(self.stock + b'payload')

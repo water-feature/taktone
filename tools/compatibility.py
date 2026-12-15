@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'taktone-core/internal'))
-from convert import BASE, GUARD, PROFILES, EXPECTED
+from convert import BASE, GUARD, PROFILES, EXPECTED, UPDATE_MAX
 from mod_adapter import HOOK, RAM_LOW, RAM_HIGH
 
 
@@ -37,7 +37,7 @@ def manifest():
     return dict(schema=1, digitone={'version': '1.43', 'sha256': EXPECTED['digitone']},
                 digitakt={p.version: p.file_sha256 for p in PROFILES},
                 spans=protected, guard=GUARD, allow=allowed, ram=[RAM_LOW, RAM_HIGH],
-                update_max=0x200000)
+                update_max=UPDATE_MAX)
 
 
 if __name__ == '__main__':
