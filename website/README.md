@@ -56,3 +56,13 @@ The recorded local results are in [VERIFICATION.md](VERIFICATION.md).
 ## Credits
 
 Layout and style follow PX-RE; its MIT license and notice are retained as `PX-RE-LICENSE` and `PX-RE-NOTICE`. The converter and bundled upstream code retain their original component licenses. The site ships Pyodide's license and the CPython 3.12.7 license alongside its runtime. No Elektron firmware is included in the source or deployed site.
+
+## Elekloader compatibility
+
+The website build exports `compatibility.json` from the Core recipes and stock
+profiles. Schema 1 uses absolute byte addresses, [start, length] patch and
+startup exception pairs, an exclusive RAM end, and a byte count for the
+context guard and maximum update. The consuming site pins the converter by
+full Git commit and displays that revision. Publish a stable GitHub release
+when a revision is ready for downstream review. A push alone does not update
+Elekloader. Never include stock files in a release.

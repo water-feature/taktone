@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['website/**', 'tools/build_website.py', 'taktone-core/internal/**', '.github/workflows/pages.yml']
+    paths: ['website/**', 'tools/build_website.py', 'tools/compatibility.py', 'taktone-core/internal/**', '.github/workflows/pages.yml']
 permissions:
   contents: read
 concurrency:

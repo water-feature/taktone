@@ -67,6 +67,8 @@ def build(out, cache):
                     for p in [*paths, ROOT / 'website/browser_bridge.py']},
         'runtime': pins,
     }, indent=2) + '\n')
+    from compatibility import manifest
+    (out / "compatibility.json").write_text(json.dumps(manifest(), indent=2) + "\n")
     print('Built browser patcher: ' + str(out))
 
 
