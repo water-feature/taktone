@@ -16,6 +16,34 @@ GUARD = 32
 UPDATE_MAX = 0x200000
 
 
+def inject_serial6(image, start, end, dn, report):
+    """Resolve a TKDN6 slot only in appended mod bytes, never the chained Core."""
+    marker = b'TKDN6'
+    pos = image.find(marker, start, end)
+    if pos < 0:
+        return image
+    if image.find(marker, pos + 1, end) >= 0:
+        raise ValueError('Ambiguous TKDN6 placeholders')
+    if (pos % 4 or pos + 1504 > end or image[pos+5:pos+8] != bytes(3)
+            or any(image[pos+12:pos+1504])):
+        raise ValueError('Malformed TKDN6 placeholder')
+    # The length includes the 0xaa boot byte, one page after the slot.
+    secondary = pos + 0x1000
+    size = struct.unpack_from('>I', image, pos + 8)[0]
+    if size < 2 or secondary + size > end or image[secondary] != 0xaa:
+        raise ValueError('Invalid TKDN6 secondary payload')
+    block = bytearray(b'\xff' * 8 + dn.section(6) + bytes(4))
+    if len(block) != 1504 or struct.unpack_from('>I', block, 0x530)[0] != 0x43800:
+        raise ValueError('Unexpected Digitone section 6 layout')
+    block[9] = 0x0f
+    struct.pack_into('>I', block, 0x530, size)
+    result = image[:pos] + bytes(block) + image[pos+len(block):]
+    report.update(dn_serial6_injected=dict(offset=pos, secondary_bytes=size),
+                  image_sha256=sha(result), converted_mod_payload_sha256=sha(result[start:end]),
+                  preservation='Appended mod bytes preserved except the declared 1504-byte TKDN6 slot')
+    return result
+
+
 def check_update_size(container_len):
     # The receiver sees an eight-byte preamble and the decoded container.
     size = 8 + container_len
@@ -166,6 +194,8 @@ def main():
         if len(modified) > len(original):
             from mod_adapter import adapt
             image, report = adapt(original, modified, core, allocations)
+            if image is not None:
+                image = inject_serial6(image, len(original), len(modified), dn, report)
         else:
             image, report = merge(original, modified, core, allocations)
             if image is not None:

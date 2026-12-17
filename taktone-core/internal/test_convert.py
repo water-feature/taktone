@@ -1,5 +1,31 @@
 import unittest
-from convert import merge, BASE, check_update_size
+from convert import inject_serial6, merge, BASE, check_update_size
+
+
+class SerialTests(unittest.TestCase):
+    def section(self, n):
+        self.assertEqual(n, 6)
+        return bytes(0x528) + (0x43800).to_bytes(4, 'big') + bytes(1492-0x52c)
+
+    def setUp(self):
+        self.data = b'TKDN6' + bytes(3) + (2).to_bytes(4, 'big') + bytes(4096-12) + bytes([170, 1])
+
+    def test_scoped_slot(self):
+        report = {}
+        image = b'TKDN6xxx' + self.data + b'TKDN6'
+        result = inject_serial6(image, 8, len(image)-5, self, report)
+        self.assertEqual(result[:8], image[:8])
+        self.assertEqual(result[8+1504:], image[8+1504:])
+        self.assertEqual(result[8+0x530:8+0x534], (2).to_bytes(4, 'big'))
+        self.assertEqual(report['dn_serial6_injected']['offset'], 8)
+        self.assertEqual(inject_serial6(image, 13, len(image)-5, self, {}), image)
+
+    def test_reject_invalid(self):
+        for data in (self.data[:12], self.data[:-1], self.data*2, b'x'+self.data,
+                     self.data[:12]+b'x'+self.data[13:], self.data[:-2]+bytes(2),
+                     self.data[:8]+bytes(4)+self.data[12:]):
+            with self.assertRaisesRegex(ValueError, 'TKDN6'):
+                inject_serial6(data + bytes(16), 0, len(data), self, {})
 
 
 class ConversionTests(unittest.TestCase):
