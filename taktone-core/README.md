@@ -29,6 +29,29 @@ The patcher converts one firmware file at a time. If you added one modified firm
 
 The finished files are saved in `converted/`.
 
+## CPU 2 packages with a TKDN6 slot
+
+For a package that requests Digitone section 6, use the matching stock
+Digitakt base and the original Digitone OS 1.43 donor. From `taktone-core`,
+with `DT` and `DN` set to those file paths, run the following command.
+
+```sh
+env -u PYTHONPATH python3 patch.py combined.syx --digitakt "$DT" --digitone "$DN" --out out
+```
+
+Check `out/conversion-report.json` before using the files. For MNM Voices,
+expect `dn_serial6_injected.secondary_bytes` to be 1,022,977. The reported
+`offset` is relative to the main image and varies with the linked build.
+If the field is absent for a package requiring injection, stop and check
+the converter revision and input package. Ordinary mods need no slot.
+
+The converter scans only the appended mod bytes. It rejects duplicate
+markers, misalignment, invalid padding and invalid secondary bounds or boot
+byte. It fills the 1,504-byte slot from the donor and patches the transfer
+length. `image_sha256` covers the resolved image. `mod_payload_sha256`
+covers the original appended bytes and `converted_mod_payload_sha256`
+covers the same range after injection.
+
 ## Choose the output file
 
 | File | When to use it |
